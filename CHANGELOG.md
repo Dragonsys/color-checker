@@ -2,10 +2,16 @@
 
 All notable changes to this project are recorded here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
-## [Unreleased] - 0.2.0-dev
+## [0.2.0] - 2026-12-15
 
 ### Added
 - CI: a SonarQube Cloud scan on every push to main and dev and on every pull request (#19).
+
+### Changed
+- The test that reads a real Bambu Studio or OrcaSlicer project now takes its file from the `COLOR_CHECKER_SAMPLE_3MF` environment variable and is skipped without it (#17).
+
+### Removed
+- Unused code left over from the CSV import that guessed a spool color from its name (#15).
 
 ## [0.1.0] - 2026-12-15
 
