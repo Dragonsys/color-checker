@@ -112,4 +112,8 @@ git ls-files -z '*.php' '*.php.example' | xargs -0 -n1 php -l
 
 Static analysis: `phpstan analyse` (level 6, see `phpstan.neon.dist`).
 
-The test for a real project file is skipped when the file is not there.
+One test reads a real Bambu Studio or OrcaSlicer project. It runs only when `COLOR_CHECKER_SAMPLE_3MF` names such a file, for example:
+
+```
+COLOR_CHECKER_SAMPLE_3MF=/path/to/model.3mf php tests/run.php
+```
