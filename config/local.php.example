@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Copy this file to config/local.php and change what you need. Anything you leave out keeps its default.
+ * config/local.php is not committed.
+ */
+return [
+    // Address of your Spoolman server, for example 'http://192.168.1.20:7912'. Empty = not set up.
+    'spoolman_url' => '',
+
+    // Seconds to wait for Spoolman before giving up.
+    'spoolman_timeout' => 5,
+
+    // A spool counts as "have" when its color is within this CIEDE2000 distance (about 1 is barely visible).
+    'have_max_delta_e' => 3.0,
+
+    // A spool counts as "close" within this distance. Further away is "missing".
+    'close_max_delta_e' => 12.0,
+
+    // Largest model file you expect, in MB. Shown on the page only. The real limits are upload_max_filesize and
+    // post_max_size in php.ini.
+    'max_upload_mb' => 300,
+];

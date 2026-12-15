@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../src/Version.php';
+require __DIR__ . '/../src/autoload.php';
 
-echo 'Color Checker ' . htmlspecialchars(\ColorChecker\Version::VERSION) . "\n";
+\ColorChecker\Web\App::run(dirname(__DIR__));
