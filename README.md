@@ -4,45 +4,55 @@ Checks the filament colors a 3D model needs against my spool inventory, before I
 
 ## What it does
 
-1. You tell it which colors the model needs: upload a Bambu Studio or OrcaSlicer 3MF, or paste a list of colors (for STL models).
+1. You tell it which colors the model needs: upload a Bambu Studio or OrcaSlicer 3MF (drag it onto the drop zone, or browse for it), or paste a list of colors (for STL models).
 2. You tell it which spools you own: Spoolman, or an uploaded file.
 3. It compares every needed color with every spool and shows a table:
    - the needed color, slot, material and grams;
    - a status badge (have, close or missing);
    - the best spool and how far its color is from the needed one (delta E);
-   - the grams left on the matching spools, and whether that is enough.
+   - the grams left on the matching spools, and whether that is enough;
+   - short notes such as "Different material", and an "Other spools" fold-out with up to three more near spools.
 
 At the top it prints a summary such as "3 have, 1 close, 1 missing — 2 short on grams".
+
+On screens at least 75rem (1200 px) wide, the form is on the left and the results on the right. On narrower screens they are stacked, and on phones the results table becomes one card per color.
+
+The drop zone takes one `.3mf` file; anything else gets a short message. Without JavaScript the plain file field still works.
 
 ## Requirements
 
 - PHP 8.4 or newer (tested on 8.4, 8.5 and 8.6).
-- Only the standard extensions: core, json, zlib, mbstring, xml/simplexml. The curl extension is optional: without it the app uses PHP streams to talk to Spoolman.
+- Only standard extensions: core, json, zlib, xml/simplexml and session. The curl extension is optional: without it the app uses PHP streams to talk to Spoolman, which needs `allow_url_fopen` on.
 - No Composer packages and no framework. The app reads ZIP files with its own small reader, so the `zip` extension is not needed.
 
 ## Install on a web server
 
 1. Copy the whole folder to the server.
 2. Make the folder itself the document root (this is how Synology Web Station works: PHP only sees the project folder).
-3. The `.htaccess` in the root sends every request to `public/`. `config/`, `src/`, `templates/` and `tests/` also have an `.htaccess` that denies direct access. On a server that can use a different document root, point it at `public/` instead.
+3. The `.htaccess` in the root sends every request to `public/`. `config/`, `src/`, `templates/` and `tests/` also have an `.htaccess` that denies direct access. These files need Apache with `mod_rewrite` and `AllowOverride All` (Synology Web Station's Apache profile has both). On a server that can use a different document root, such as nginx, point it at `public/` instead and keep the other folders unreachable.
 4. Copy `config/local.php.example` to `config/local.php` and edit it.
+5. The form uses a PHP session, so PHP's session save path must be writable.
+
+The page sends a strict Content-Security-Policy that allows only its own script (`public/assets/dropzone.js`) and styles, so a proxy or CDN that injects scripts will have them blocked. The form carries a CSRF token.
 
 ### Settings (`config/local.php`)
 
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `spoolman_url` | `''` | Address of your Spoolman server, such as `http://192.168.1.20:7912`. Empty means not set up. |
-| `spoolman_timeout` | `5` | Seconds to wait for Spoolman. |
+| `spoolman_timeout` | `5` | Seconds to wait for Spoolman (1 to 60). |
 | `have_max_delta_e` | `3.0` | A spool is "have" up to this color distance. |
-| `close_max_delta_e` | `12.0` | A spool is "close" up to this distance. |
-| `max_upload_mb` | `300` | The largest file you expect. Shown on the page only. |
+| `close_max_delta_e` | `12.0` | A spool is "close" up to this distance (never lower than `have_max_delta_e`). |
+| `max_upload_mb` | `300` | The largest file you expect (at least 1). Shown on the page only. |
 
 ## Inventory sources
 
 - **Spoolman.** Set `spoolman_url`. The app reads `GET /api/v1/spool`. Archived spools are skipped. If Spoolman cannot be reached, the page says so and you can upload a file instead. A Spoolman JSON export can also be uploaded.
-- **Bambu Studio `spools.json`.** Upload the file from Bambu Studio's filament library. Only spools with status "active" are used. The remaining grams come from `net_weight`, or from `initial_weight` times `remain_percent` when `net_weight` is 0.
+- **Bambu Studio `spools.json`.** Upload the file from Bambu Studio's filament library. Spools whose status is anything other than "active" are skipped; a spool without a status counts as active. The remaining grams come from `net_weight`, or from `initial_weight` times `remain_percent` when `net_weight` is 0.
 
 The file type (spools.json or Spoolman export) is detected from its content, so you do not choose it.
+
+Spools without a readable color are skipped, with a warning. A multi-color spool matches if any of its colors fits. An uploaded inventory file or a Spoolman answer can be at most 32 MB.
 
 ## Pasted color list
 
@@ -56,9 +66,9 @@ One color per line:
 #0F0    PLA Silk 10g
 ```
 
-- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`, with or without the `#`. The alpha part is dropped.
-- Material (optional): PLA, PLA+, PETG, ABS, ASA, TPU, PC, PA, PVA, HIPS, with suffixes such as `-CF`, `-GF`, Silk, Matte, Basic, HF.
-- Grams (optional): `120g`, `120 g` or `120.5g`.
+- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`, The `#` is optional for six or eight digits; a three-digit code without `#` must come first on the line. The alpha part is dropped.
+- Material (optional): PLA, PLA+, PETG, ABS, ASA, TPU, PC, PA (also PA6, PA12…), PVA, HIPS, PP, PET, with suffixes such as `-CF` and `-GF`, or words such as CF, GF, Silk, Matte, Basic, HF.
+- Grams (optional): `120g`, `120 g` or `120.5g` (`gr` and `grams` work too).
 - The rest of the line is the name.
 - Words can be separated by spaces, tabs, commas or semicolons. Bad lines are reported with their line number; the other lines still count.
 
@@ -82,7 +92,7 @@ A material fits when either side is unknown or both have the same base material.
 
 ### Grams
 
-For a have color, the grams of all spools in the have group are added up. For a close color, only the nearest spool counts. Needs are handled in slot order, and a spool's grams are reduced by what earlier needs already took from it (spools with the least left are used first). The result is "enough", "short by X g" or "unknown". It is unknown when the model has no grams (unsliced project, or a pasted line without grams), or when the weights of the matching spools are not known and the known ones do not cover the need.
+For a have color, the grams of all spools in the have group are added up. For a close color, only the nearest spool counts. Needs are handled in slot order, and a spool's grams are reduced by what earlier needs already took from it (spools with the least left are used first). The result is "enough", "short by X g" or "unknown if enough". A missing color shows "not applicable", because there is no spool to take grams from. It is unknown when the model has no grams (unsliced project, or a pasted line without grams), or when the weights of the matching spools are not known and the known ones do not cover the need.
 
 ## Upload size limits
 
