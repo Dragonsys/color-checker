@@ -125,10 +125,10 @@ test('ThreeMfReader explains files without Bambu data and files that are not ZIP
     check(str_contains($message, 'not a valid 3MF'));
 });
 
-test('ThreeMfReader on a real project (skipped when the file is absent)', function (): void {
-    $path = '/mnt/c/Users/webma/Documents/box_cars_2_colors.3mf';
-    if (!is_file($path)) {
-        echo "SKIP real-world 3MF: $path not found\n";
+test('ThreeMfReader on a real project (skipped unless COLOR_CHECKER_SAMPLE_3MF names a file)', function (): void {
+    $path = getenv('COLOR_CHECKER_SAMPLE_3MF');
+    if (!is_string($path) || $path === '' || !is_file($path)) {
+        echo "SKIP real-world 3MF: set COLOR_CHECKER_SAMPLE_3MF to a Bambu Studio or OrcaSlicer 3MF to run it\n";
 
         return;
     }
