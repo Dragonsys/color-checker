@@ -41,9 +41,8 @@ At the top it prints a summary such as "3 have, 1 close, 1 missing — 2 short o
 
 - **Spoolman.** Set `spoolman_url`. The app reads `GET /api/v1/spool`. Archived spools are skipped. If Spoolman cannot be reached, the page says so and you can upload a file instead. A Spoolman JSON export can also be uploaded.
 - **Bambu Studio `spools.json`.** Upload the file from Bambu Studio's filament library. Only spools with status "active" are used. The remaining grams come from `net_weight`, or from `initial_weight` times `remain_percent` when `net_weight` is 0.
-- **3dfilamentprofiles.com CSV export.** Upload the CSV. I do not know the exact header of that export, so the app finds the columns by name (case, spaces, underscores and punctuation are ignored): hex (`color_hex`, `hex`, `hex code`, `rgb`), color name, material or type, brand or vendor, name, remaining weight, used weight, net or initial weight, quantity. It also copes with a BOM, comma, semicolon or tab delimiters, quoted fields, and values like `1000 g`, `1,000` and `0.75 kg`. If only used and net weight are given, remaining = net minus used. A quantity above 1 makes that many full spools. A row with only a color name gets a guessed color (marked on the page). Rows without any color are skipped and counted. The page shows which columns it read.
 
-The file type is detected from its content, so you do not choose it.
+The file type (spools.json or Spoolman export) is detected from its content, so you do not choose it.
 
 ## Pasted color list
 

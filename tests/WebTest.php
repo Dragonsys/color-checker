@@ -63,15 +63,14 @@ test('Config has defaults and local.php overrides them', function (): void {
     checkSame(5, Config::fromFile(TestZip::tempFile('<?php return "not an array";'))->spoolmanTimeout());
 });
 
-test('CheckService runs a pasted list against an uploaded CSV', function (): void {
-    $csv = TestZip::tempFile("Name,Material,Hex,Remaining\nRed,PLA,#FE0000,500\nBlue,PLA,#0000FF,30\n");
+test('CheckService runs a pasted list against an uploaded spools.json', function (): void {
+    $spools = TestZip::tempFile('{"spools":[{"spool_id":"r","series":"Red","material_type":"PLA","colors":["#FE0000FF"],"net_weight":500,"status":"active"},{"spool_id":"b","series":"Blue","material_type":"PLA","colors":["#0000FFFF"],"net_weight":30,"status":"active"}]}');
     $post = ['model_source' => 'paste', 'model_paste' => "#FF0000 PLA 100g\n#0000FF PLA 100g\n#00FF00 PLA 10g", 'inventory_source' => 'file'];
-    $report = serviceFor(configWith('[]'))->run($post, uploaded('inventory_file', $csv));
+    $report = serviceFor(configWith('[]'))->run($post, uploaded('inventory_file', $spools));
     checkSame([], $report->errors);
     checkSame(3, count($report->results));
     checkSame([Status::Have, Status::Have, Status::Missing], array_map(static fn (MatchResult $r): Status => $r->status, $report->results));
     checkSame('2 have, 0 close, 1 missing — 1 short on grams', $report->summary());
-    check(str_contains($report->info[0], 'Read columns'));
 });
 
 test('CheckService reads a 3MF and uses Spoolman when it is chosen', function (): void {
