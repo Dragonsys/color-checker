@@ -66,7 +66,7 @@ One color per line:
 #0F0    PLA Silk 10g
 ```
 
-- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`, The `#` is optional for six or eight digits; a three-digit code without `#` must come first on the line. The alpha part is dropped.
+- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`. The `#` is optional for six or eight digits; a three-digit code without `#` must come first on the line. The alpha part is dropped.
 - Material (optional): PLA, PLA+, PETG, ABS, ASA, TPU, PC, PA (also PA6, PA12…), PVA, HIPS, PP, PET, with suffixes such as `-CF` and `-GF`, or words such as CF, GF, Silk, Matte, Basic, HF.
 - Grams (optional): `120g`, `120 g` or `120.5g` (`gr` and `grams` work too).
 - The rest of the line is the name.
