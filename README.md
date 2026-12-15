@@ -66,7 +66,7 @@ One color per line:
 #0F0    PLA Silk 10g
 ```
 
-- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`, The `#` is optional for six or eight digits; a three-digit code without `#` must come first on the line. The alpha part is dropped.
+- Hex codes: `#RGB`, `#RRGGBB` or `#RRGGBBAA`. The `#` is optional for six or eight digits; a three-digit code without `#` must come first on the line. The alpha part is dropped.
 - Material (optional): PLA, PLA+, PETG, ABS, ASA, TPU, PC, PA (also PA6, PA12…), PVA, HIPS, PP, PET, with suffixes such as `-CF` and `-GF`, or words such as CF, GF, Silk, Matte, Basic, HF.
 - Grams (optional): `120g`, `120 g` or `120.5g` (`gr` and `grams` work too).
 - The rest of the line is the name.
@@ -112,4 +112,10 @@ git ls-files -z '*.php' '*.php.example' | xargs -0 -n1 php -l
 
 Static analysis: `phpstan analyse` (level 6, see `phpstan.neon.dist`).
 
-The test for a real project file is skipped when the file is not there.
+GitHub Actions (`.github/workflows/check.yml`) runs the syntax check, PHPStan and the tests on PHP 8.4, 8.5 and 8.6 for every push to `main` and `dev` and every pull request, plus a [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Dragonsys_color-checker) scan (settings in `sonar-project.properties`). The scan needs the `SONAR_TOKEN` repository secret and is skipped with a notice without it.
+
+One test reads a real Bambu Studio or OrcaSlicer project. It runs only when `COLOR_CHECKER_SAMPLE_3MF` names such a file, for example:
+
+```
+COLOR_CHECKER_SAMPLE_3MF=/path/to/model.3mf php tests/run.php
+```

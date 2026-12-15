@@ -12,7 +12,6 @@ final readonly class Spool
     /**
      * @param list<string> $hexes Normalized #RRGGBB colors; multi-color spools have several
      * @param float|null $remainingGrams Null when unknown
-     * @param bool $colorFromName True when the color was guessed from a color name, not a hex code
      */
     public function __construct(
         public string $id,
@@ -22,7 +21,6 @@ final readonly class Spool
         public array $hexes,
         public ?float $remainingGrams,
         public string $source,
-        public bool $colorFromName = false,
     ) {
     }
 }

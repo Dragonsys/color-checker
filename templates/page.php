@@ -152,7 +152,7 @@ close = delta E up to <?= $e(Format::deltaE($page->closeMaxDeltaE)) ?>.
 <span class="muted">No spool</span>
 <?php else : ?>
 <?= $swatch($best->spool->hexes[0]) ?> <?= $spoolText($best) ?>
-<br><span class="muted">delta E <?= $e(Format::deltaE($best->deltaE)) ?><?= $best->spool->colorFromName ? ', color guessed from its name' : '' ?></span>
+<br><span class="muted">delta E <?= $e(Format::deltaE($best->deltaE)) ?></span>
 <?php endif; ?>
 <?php foreach ($result->notes as $note) : ?>
 <br><span class="note"><?= $e($note) ?></span>
