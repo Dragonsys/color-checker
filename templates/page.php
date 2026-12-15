@@ -12,6 +12,12 @@ use ColorChecker\Matching\MatchResult;
 use ColorChecker\Web\Format;
 
 $report = $page->report;
+// The file's modified time in the URL, so browsers and Cloudflare fetch a changed asset at once.
+$asset = static function (string $path) use ($e): string {
+    $mtime = @filemtime(__DIR__ . '/../public/' . $path);
+
+    return $e($path . ($mtime === false ? '' : '?v=' . $mtime));
+};
 $swatch = static fn (string $hex): string => '<span class="swatch" style="background:' . htmlspecialchars($hex, ENT_QUOTES) . '" aria-hidden="true"></span>';
 $spoolText = static function (Candidate $c) use ($e): string {
     $parts = array_filter([$c->spool->vendor, $c->spool->material]);
@@ -26,7 +32,8 @@ $spoolText = static function (Candidate $c) use ($e): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Color Checker</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="<?= $asset('assets/style.css') ?>">
+<script src="<?= $asset('assets/dropzone.js') ?>" defer></script>
 </head>
 <body>
 <main>
@@ -46,10 +53,11 @@ $spoolText = static function (Candidate $c) use ($e): string {
 <input type="radio" id="model_3mf" name="model_source" value="3mf"<?= $page->modelSource === '3mf' ? ' checked' : '' ?>>
 <label for="model_3mf">Bambu Studio / OrcaSlicer 3MF file</label>
 </p>
-<p class="indent">
-<label for="model_file">3MF file</label>
+<div class="indent dropzone" data-dropzone>
+<label for="model_file">3MF file: drop it here, or browse for it</label>
 <input type="file" id="model_file" name="model_file" accept=".3mf">
-</p>
+<p class="dropzone-status" aria-live="polite"></p>
+</div>
 <p>
 <input type="radio" id="model_paste_choice" name="model_source" value="paste"<?= $page->modelSource === 'paste' ? ' checked' : '' ?>>
 <label for="model_paste_choice">Pasted color list (for STL models)</label>
