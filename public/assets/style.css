@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1b1f24;
+  --muted: #55606d;
+  --border: #c5ccd4;
+  --panel: #f4f6f8;
+  --accent: #0b5cad;
+  --accent-text: #ffffff;
+  --have-bg: #d3f0da;
+  --have-text: #0a4a1b;
+  --close-bg: #fde8b4;
+  --close-text: #5a3a00;
+  --missing-bg: #f9d4d4;
+  --missing-text: #6a0e0e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181d;
+    --text: #e8ecf0;
+    --muted: #a3adb8;
+    --border: #3a444f;
+    --panel: #1d232a;
+    --accent: #6cb2ff;
+    --accent-text: #0a1624;
+    --have-bg: #17402a;
+    --have-text: #bdf2cd;
+    --close-bg: #4a3800;
+    --close-text: #ffe4a3;
+    --missing-bg: #4d1717;
+    --missing-text: #ffcaca;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+footer { max-width: 64rem; margin: 0 auto; padding: 0 1rem 2rem; color: var(--muted); font-size: 0.875rem; }
+h1 { margin-bottom: 0.25rem; }
+.lead, .muted, .hint { color: var(--muted); }
+.hint { font-size: 0.875rem; }
+.indent { margin-left: 1.5rem; }
+code { background: var(--panel); padding: 0 0.25rem; border-radius: 3px; }
+
+fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 1rem 0; padding: 0.5rem 1rem; }
+legend { font-weight: 600; padding: 0 0.5rem; }
+label { display: inline-block; margin-right: 0.5rem; }
+.indent label { display: block; font-size: 0.9375rem; }
+textarea, input[type="file"] { width: 100%; max-width: 40rem; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem; font: inherit; }
+textarea { font-family: ui-monospace, Consolas, monospace; }
+
+button {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.alert { border-left: 4px solid var(--border); background: var(--panel); padding: 0.5rem 0.75rem; margin: 0.5rem 0; border-radius: 0 4px 4px 0; }
+.alert-error { border-color: var(--missing-text); background: var(--missing-bg); color: var(--missing-text); }
+.alert-warning { border-color: var(--close-text); background: var(--close-bg); color: var(--close-text); }
+.notes { list-style: none; padding: 0; }
+
+.summary { font-size: 1.125rem; }
+
+.swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 4px;
+  border: 1px solid var(--text);
+  vertical-align: middle;
+}
+
+table.results { width: 100%; border-collapse: collapse; }
+table.results th, table.results td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+table.results th { background: var(--panel); }
+.note { font-size: 0.875rem; }
+details { margin-top: 0.25rem; font-size: 0.875rem; }
+details ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+
+.badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.875rem; }
+.badge-have { background: var(--have-bg); color: var(--have-text); }
+.badge-close { background: var(--close-bg); color: var(--close-text); }
+.badge-missing { background: var(--missing-bg); color: var(--missing-text); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 48rem) {
+  table.results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.results, table.results tbody, table.results tr, table.results td { display: block; width: 100%; }
+  table.results tr { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.75rem; padding: 0.25rem 0; }
+  table.results td { border: 0; padding: 0.25rem 0.75rem; }
+  table.results td::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--muted); }
+}
