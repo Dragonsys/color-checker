@@ -12,7 +12,7 @@ final readonly class InventoryResult
     /**
      * @param list<Spool> $spools
      * @param list<string> $warnings Things that may make the result wrong or incomplete
-     * @param list<string> $info Neutral notes, such as which CSV columns were read
+     * @param list<string> $info Neutral notes about the inventory that was read
      */
     public function __construct(
         public array $spools,

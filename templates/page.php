@@ -74,8 +74,8 @@ $spoolText = static function (Candidate $c) use ($e): string {
 <label for="inv_file">Upload a file</label>
 </p>
 <p class="indent">
-<label for="inventory_file">Bambu Studio spools.json, Spoolman export or 3dfilamentprofiles.com CSV</label>
-<input type="file" id="inventory_file" name="inventory_file" accept=".json,.csv,.txt">
+<label for="inventory_file">Bambu Studio spools.json or Spoolman export</label>
+<input type="file" id="inventory_file" name="inventory_file" accept=".json">
 </p>
 <?php if (!$page->spoolmanConfigured) : ?>
 <p class="hint">Spoolman is not set up. To use it, set <code>spoolman_url</code> in <code>config/local.php</code>.</p>

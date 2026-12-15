@@ -93,7 +93,7 @@ final class CheckService
         }
         $path = $this->upload->path($files, 'inventory_file', 'Inventory file');
         if ($path === null) {
-            throw new InputException('Choose an inventory file (Bambu Studio spools.json, Spoolman export or CSV).');
+            throw new InputException('Choose an inventory file (Bambu Studio spools.json or Spoolman export).');
         }
         $size = filesize($path);
         $contents = $size !== false && $size <= self::MAX_INVENTORY_FILE_BYTES ? file_get_contents($path) : false;
