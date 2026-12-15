@@ -74,6 +74,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .alert-warning { border-color: var(--close-text); background: var(--close-bg); color: var(--close-text); }
 .notes { list-style: none; padding: 0; }
 
+.dropzone { max-width: 40rem; border: 2px dashed var(--border); border-radius: 6px; padding: 0.5rem 0.75rem; margin-bottom: 1rem; }
+.dropzone.is-dragover { border-color: var(--accent); background: var(--panel); }
+.dropzone input[type="file"] { cursor: pointer; }
+.dropzone-status { margin: 0.25rem 0 0; font-size: 0.875rem; min-height: 1.3em; }
+.dropzone-status.is-error { color: var(--missing-text); }
+
 .summary { font-size: 1.125rem; }
 
 .swatch {
