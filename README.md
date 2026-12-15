@@ -112,6 +112,8 @@ git ls-files -z '*.php' '*.php.example' | xargs -0 -n1 php -l
 
 Static analysis: `phpstan analyse` (level 6, see `phpstan.neon.dist`).
 
+GitHub Actions (`.github/workflows/check.yml`) runs the syntax check, PHPStan and the tests on PHP 8.4, 8.5 and 8.6 for every push to `main` and `dev` and every pull request, plus a [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Dragonsys_color-checker) scan (settings in `sonar-project.properties`). The scan needs the `SONAR_TOKEN` repository secret and is skipped with a notice without it.
+
 One test reads a real Bambu Studio or OrcaSlicer project. It runs only when `COLOR_CHECKER_SAMPLE_3MF` names such a file, for example:
 
 ```

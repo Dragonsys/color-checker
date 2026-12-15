@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Versions follow [Semantic
 
 ## [Unreleased] - 0.2.0-dev
 
+### Added
+- CI: a SonarQube Cloud scan on every push to main and dev and on every pull request (#19).
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
