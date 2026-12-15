@@ -1,4 +1,5 @@
-# Checks every push to main and dev, and every pull request: syntax, static analysis and the test suite.
+# Checks every push to main and dev, and every pull request: syntax, static analysis, the test suite and a
+# SonarQube Cloud scan (skipped with a notice until the SONAR_TOKEN secret is set).
 name: Check
 
 on:
@@ -62,3 +63,20 @@ jobs:
           coverage: none
       - name: Test suite
         run: php tests/run.php
+
+  sonar:
+    name: SonarQube Cloud
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.SONAR_TOKEN != ''
+        with:
+          fetch-depth: 0   # full history for blame and new-code detection
+      - name: Scan
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v8
+      - name: No token yet
+        if: env.SONAR_TOKEN == ''
+        run: echo '::notice::SONAR_TOKEN is not set, so the SonarQube Cloud scan was skipped'
