@@ -2,7 +2,7 @@
 
 All notable changes to this project are recorded here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
-## [Unreleased] - 0.3.0-dev
+## [0.3.0] - 2026-12-21
 
 ### Added
 - CONTRIBUTING.md: how to report a bug, ask for a feature, report a security problem privately, and send a pull request (#25).

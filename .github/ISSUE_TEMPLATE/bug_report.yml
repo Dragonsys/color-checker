@@ -18,8 +18,8 @@ body:
     id: app-version
     attributes:
       label: App version
-      description: Printed in the footer of the page, for example "Color Checker 0.2.0". A version ending in -dev is a development copy.
-      placeholder: "0.2.0"
+      description: Printed in the footer of the page, for example "Color Checker 0.3.0". A version ending in -dev is a development copy.
+      placeholder: "0.3.0"
     validations:
       required: true
   - type: input
