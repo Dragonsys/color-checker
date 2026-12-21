@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Versions follow [Semantic
 
 ## [Unreleased] - 0.3.0-dev
 
+### Added
+- CONTRIBUTING.md: how to report a bug, ask for a feature, report a security problem privately, and send a pull request (#25).
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
