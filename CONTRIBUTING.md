@@ -16,7 +16,7 @@ Thank you for helping. Bug reports and feature ideas are just as welcome as code
 
 **In the report:**
 
-1. **App version.** It is printed in the footer of the page ("Color Checker 0.2.0"). It comes from `src/Version.php`. A version ending in `-dev` is a development copy.
+1. **App version.** It is printed in the footer of the page ("Color Checker 0.3.0"). It comes from `src/Version.php`. A version ending in `-dev` is a development copy.
 2. **Your server.** PHP version and web server (Apache, nginx, Synology Web Station, PHP's built-in server), and whether the `curl` extension is installed.
 3. **Which input you used.**
    - A 3MF: from Bambu Studio or OrcaSlicer, which version, and whether the project was sliced (or a `.gcode.3mf`) or not.
