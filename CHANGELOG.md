@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- CONTRIBUTING.md: how to report a bug, ask for a feature, report a security problem privately, and send a pull request (#25).
+- Issue forms for bug reports and feature requests, and a link to private security reporting when opening an issue (#27).
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

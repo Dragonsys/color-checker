@@ -1,0 +1,121 @@
+name: Bug report
+description: Something in Color Checker does not work as it should.
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Before you send this:
+
+        - Search the [open and closed issues](https://github.com/Dragonsys/color-checker/issues?q=is%3Aissue) for the same bug.
+        - Try the [latest release](https://github.com/Dragonsys/color-checker/releases); it may already be fixed.
+        - **Never post a security problem here.** Report it privately through [private vulnerability reporting](https://github.com/Dragonsys/color-checker/security/advisories/new).
+        - Keep private things out: no Spoolman address that can be reached from the internet, no API keys, passwords or tokens, and no whole `config/local.php` (quote only the one line that matters).
+
+        More tips are in [CONTRIBUTING.md](https://github.com/Dragonsys/color-checker/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Printed in the footer of the page, for example "Color Checker 0.3.0". A version ending in -dev is a development copy.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: PHP version and web server
+      description: For example "PHP 8.4, Apache" or "PHP 8.4, Synology Web Station".
+    validations:
+      required: true
+  - type: dropdown
+    id: curl
+    attributes:
+      label: Is the curl extension installed?
+      options:
+        - "Yes"
+        - "No"
+        - "I don't know"
+  - type: dropdown
+    id: input-used
+    attributes:
+      label: Which input did you use?
+      options:
+        - Bambu Studio 3MF
+        - OrcaSlicer 3MF
+        - Pasted list
+  - type: input
+    id: slicer-details
+    attributes:
+      label: Slicer version, and sliced or unsliced
+      description: For a 3MF only. Say whether the project was sliced (or a .gcode.3mf) or not. For a pasted list, put the lines you pasted and the lines the app complained about in "What happened" below.
+      placeholder: "Bambu Studio 2.0, unsliced"
+  - type: dropdown
+    id: inventory
+    attributes:
+      label: Which inventory did you use?
+      options:
+        - Spoolman
+        - Spoolman JSON export
+        - Bambu Studio spools.json
+  - type: input
+    id: spoolman-version
+    attributes:
+      label: Spoolman version
+      description: Only if you use Spoolman.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Copy the exact message from the page if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, step by step.
+      placeholder: |
+        1. Open the page
+        2. Upload ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text or log lines
+      description: Any lines from the PHP error log around that time. Remove private data first.
+      render: shell
+  - type: textarea
+    id: color-details
+    attributes:
+      label: Color problem details
+      description: Only if a color is read or matched wrongly. Give the numbers, not a photo.
+      placeholder: |
+        Hex the app read: #...
+        Hex I expected: #...
+        Spool name, material and brand: ...
+        Hex my inventory has for it: #...
+        Delta E and status shown (have, close or missing): ...
+        Status I expected: ...
+  - type: markdown
+    attributes:
+      value: |
+        **A sample file helps most.** Attach a small 3MF, or a few-line spools.json or list, that shows the problem. If GitHub will not take the `.3mf` as it is, put it in a `.zip`. If it is too big, say so and I will tell you what to look up in it instead. Remove names, paths and other personal data first.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: I removed private data (addresses, keys, names, paths) from everything I posted and attached.
+          required: true

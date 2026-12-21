@@ -6,5 +6,5 @@ namespace ColorChecker;
 
 final class Version
 {
-    public const string VERSION = '0.2.0';
+    public const string VERSION = '0.3.0';
 }

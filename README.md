@@ -119,3 +119,7 @@ One test reads a real Bambu Studio or OrcaSlicer project. It runs only when `COL
 ```
 COLOR_CHECKER_SAMPLE_3MF=/path/to/model.3mf php tests/run.php
 ```
+
+## Contributing
+
+To report a bug, ask for a feature or send a pull request, see [CONTRIBUTING.md](CONTRIBUTING.md).

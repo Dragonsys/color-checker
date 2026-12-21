@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest an idea or an improvement for Color Checker.
+labels: ["enhancement"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. One idea per issue, please, so each can be planned and closed on its own. Search the [open and closed issues](https://github.com/Dragonsys/color-checker/issues?q=is%3Aissue) first; if your idea is already there, add a comment or a thumbs-up instead.
+
+        More tips are in [CONTRIBUTING.md](https://github.com/Dragonsys/color-checker/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is awkward or missing today? Start from the situation, not only the solution.
+      placeholder: I print multi-color models and want to see which of my spools could be swapped in.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who it helps
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: An example, and what you would like to see
+      description: The 3MF or pasted list, the inventory, and what you would like to see on the page. A mock-up or a few lines of expected output is plenty.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you do today
+      description: Your workaround, if any, and why it is not enough.
+  - type: markdown
+    attributes:
+      value: |
+        **Limits.** The app works without JavaScript for the basics, has no Composer packages and no framework, and needs PHP 8.4 or newer.
+  - type: textarea
+    id: limits
+    attributes:
+      label: Does your idea need anything outside these limits?
+      description: If so, say what and why.
+  - type: textarea
+    id: priority
+    attributes:
+      label: Must-have and nice-to-have
+      description: Which parts matter most, so a first version can ship sooner.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues.
+          required: true
