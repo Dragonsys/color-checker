@@ -4,6 +4,9 @@ All notable changes to this project are recorded here. Versions follow [Semantic
 
 ## [Unreleased] - 0.4.0-dev
 
+### Removed
+- The "Report a security problem" link on the new-issue page, which repeated GitHub's own "Report a security vulnerability" entry (#33).
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
