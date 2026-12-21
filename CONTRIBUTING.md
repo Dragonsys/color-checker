@@ -1,6 +1,6 @@
 # Contributing to Color Checker
 
-Thank you for helping. Bug reports and feature ideas are just as welcome as code. This page explains how to write an issue I can act on quickly; for code changes, see [Pull requests](#pull-requests) at the end.
+Thank you for helping. Bug reports and feature ideas are just as welcome as code. This page explains how to write an issue I can act on quickly; for code changes, see [Pull requests](#pull-requests) at the end. On GitHub, the "Bug report" and "Feature request" forms ask for these details, so you can follow them as you fill them in.
 
 ## Before you open an issue
 
