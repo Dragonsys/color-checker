@@ -55,7 +55,7 @@ final class SpoolmanSource
                 $spools[] = $spool;
             }
         }
-        $warnings = $skipped > 0 ? [$skipped . ' Spoolman spools were skipped because they have no readable color.'] : [];
+        $warnings = $skipped > 0 ? [$skipped === 1 ? '1 Spoolman spool was skipped because it has no readable color.' : $skipped . ' Spoolman spools were skipped because they have no readable color.'] : [];
 
         return new InventoryResult($spools, $warnings);
     }

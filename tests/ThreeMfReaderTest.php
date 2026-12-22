@@ -104,7 +104,7 @@ test('ThreeMfReader lists every slot with a warning when it cannot tell which ar
     $path = TestZip::file(['Metadata/project_settings.config' => PROJECT_SETTINGS]);
     $result = (new ThreeMfReader())->read($path);
     checkSame([1, 2, 3], slotsOf($result->needs));
-    check(str_contains(implode(' ', $result->warnings), 'could not tell'));
+    check(str_contains(implode(' ', $result->warnings), 'does not say which filaments'));
 });
 
 test('ThreeMfReader falls back to project settings when slice_info lists no filaments', function (): void {
@@ -118,9 +118,9 @@ test('ThreeMfReader falls back to project settings when slice_info lists no fila
 
 test('ThreeMfReader explains files without Bambu data and files that are not ZIPs', function (): void {
     $message = thrownMessage(static fn () => (new ThreeMfReader())->read(TestZip::file(['3D/3dmodel.model' => '<model/>'])), InputException::class);
-    checkSame('This 3MF has no Bambu Studio/OrcaSlicer filament data; paste the colors instead.', $message);
+    checkSame('This 3MF has no Bambu Studio or OrcaSlicer filament data. Paste the colors instead.', $message);
     $message = thrownMessage(static fn () => (new ThreeMfReader())->read(TestZip::file(['Metadata/project_settings.config' => '{"x":1}'])), InputException::class);
-    check(str_contains($message, 'no Bambu Studio/OrcaSlicer filament data'));
+    check(str_contains($message, 'no Bambu Studio or OrcaSlicer filament data'));
     $message = thrownMessage(static fn () => (new ThreeMfReader())->read(TestZip::tempFile('not a zip')), InputException::class);
     check(str_contains($message, 'not a valid 3MF'));
 });

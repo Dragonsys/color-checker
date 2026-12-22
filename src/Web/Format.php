@@ -37,8 +37,8 @@ final class Format
         return match ($outcome->status) {
             GramsStatus::Enough => $left . 'Enough.',
             GramsStatus::Short => $left . 'Short by ' . self::grams($outcome->shortBy) . '.',
-            GramsStatus::Unknown => $left . 'Unknown if enough.',
-            GramsStatus::NotApplicable => 'Not applicable.',
+            GramsStatus::Unknown => $left . 'Unclear if it is enough.',
+            GramsStatus::NotApplicable => 'No spool to check.',
         };
     }
 }

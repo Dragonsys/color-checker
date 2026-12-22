@@ -19,8 +19,8 @@ final class ThreeMfReader
     private const string SLICE_INFO = 'Metadata/slice_info.config';
     private const string PROJECT_SETTINGS = 'Metadata/project_settings.config';
     private const string MODEL_SETTINGS = 'Metadata/model_settings.config';
-    private const string NO_DATA = 'This 3MF has no Bambu Studio/OrcaSlicer filament data; paste the colors instead.';
-    private const string NOT_SLICED = 'This project is not sliced, so the grams are unknown. Slice the plate and save the project (or use the .gcode.3mf) to get grams.';
+    private const string NO_DATA = 'This 3MF has no Bambu Studio or OrcaSlicer filament data. Paste the colors instead.';
+    private const string NOT_SLICED = 'This project is not sliced, so the grams are unknown. Slice the plate and save the project, or use the .gcode.3mf, to get grams.';
 
     public function read(string $path): NeedsResult
     {
@@ -95,7 +95,7 @@ final class ThreeMfReader
         $slots = $this->usedSlots($zip);
         if ($slots === []) {
             $slots = range(1, count($colors));
-            $warnings[] = 'I could not tell which filaments the model uses, so all ' . count($colors) . ' slots from the project are listed.';
+            $warnings[] = 'The project does not say which filaments the model uses, so all ' . count($colors) . ' slots are listed.';
         }
         $needs = [];
         foreach ($slots as $slot) {

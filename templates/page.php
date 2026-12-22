@@ -68,7 +68,7 @@ $spoolText = static function (Candidate $c) use ($e): string {
 <label for="model_paste">One color per line: hex code, then optional material, grams and name</label>
 <textarea id="model_paste" name="model_paste" rows="5" placeholder="#FF0000 PLA 120g Fire red&#10;00AA00 PETG Green"><?= $e($page->pastedColors) ?></textarea>
 </p>
-<p class="hint">Files up to about <?= $e((string) $page->maxUploadMb) ?> MB are expected. <?= $e($page->uploadLimits) ?></p>
+<p class="hint">Expect files up to about <?= $e((string) $page->maxUploadMb) ?> MB. <?= $e($page->uploadLimits) ?></p>
 </fieldset>
 
 <fieldset>
@@ -93,9 +93,9 @@ $spoolText = static function (Candidate $c) use ($e): string {
 </fieldset>
 
 <p class="settings">
-Settings (change them in <code>config/local.php</code>):
-have = delta E up to <?= $e(Format::deltaE($page->haveMaxDeltaE)) ?>,
-close = delta E up to <?= $e(Format::deltaE($page->closeMaxDeltaE)) ?>.
+Match limits, set in <code>config/local.php</code>:
+have up to delta E <?= $e(Format::deltaE($page->haveMaxDeltaE)) ?>,
+close up to delta E <?= $e(Format::deltaE($page->closeMaxDeltaE)) ?>.
 </p>
 <p><button type="submit">Check my colors</button></p>
 </form>
@@ -104,7 +104,7 @@ close = delta E up to <?= $e(Format::deltaE($page->closeMaxDeltaE)) ?>.
 <section class="layout-results" aria-labelledby="results-heading">
 <h2 id="results-heading">Results</h2>
 <?php if ($report === null) : ?>
-<p class="placeholder">Choose the model and your inventory, then press <strong>Check my colors</strong>. The results show here.</p>
+<p class="placeholder">Pick your model and your inventory, then press <strong>Check my colors</strong>. Results will appear here.</p>
 <?php else : ?>
 
 <?php foreach ($report->errors as $message) : ?>
