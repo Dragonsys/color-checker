@@ -1,5 +1,5 @@
-# Checks every push to main and dev, and every pull request: syntax, static analysis, the test suite and a
-# SonarQube Cloud scan (skipped with a notice until the SONAR_TOKEN secret is set).
+# Runs on every push to main and dev and on every pull request. It checks syntax, runs static analysis and the tests,
+# and does a SonarQube Cloud scan (skipped with a notice until the SONAR_TOKEN secret is set).
 name: Check
 
 on:

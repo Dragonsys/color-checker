@@ -40,7 +40,7 @@ test('BambuSpoolsSource reads active spools and works out remaining grams', func
     checkSame(640.0, $blue->remainingGrams);
     checkSame(250.0, $result->spools[1]->remainingGrams);
     checkSame(['#FF0000'], $result->spools[1]->hexes);
-    check(str_contains($result->warnings[0], '1 Bambu Studio spools were skipped'), implode('|', $result->warnings));
+    check(str_contains($result->warnings[0], '1 Bambu Studio spool was skipped'), implode('|', $result->warnings));
     thrownMessage(static fn () => BambuSpoolsSource::fromJson('{"other":1}'), InputException::class);
 });
 
@@ -67,7 +67,7 @@ test('SpoolmanSource maps the JSON list to spools', function (): void {
     checkSame(null, $rainbow->remainingGrams);
     checkSame(null, $rainbow->vendor);
     checkSame(['#1A2B3C'], $result->spools[2]->hexes);
-    check(str_contains($result->warnings[0], '1 Spoolman spools were skipped'));
+    check(str_contains($result->warnings[0], '1 Spoolman spool was skipped'));
     thrownMessage(static fn () => SpoolmanSource::fromJson('{"a":1}'), InputException::class);
     thrownMessage(static fn () => SpoolmanSource::fromJson('not json'), InputException::class);
 });

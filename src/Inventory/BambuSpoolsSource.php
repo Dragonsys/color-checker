@@ -42,7 +42,7 @@ final class BambuSpoolsSource
                 $spools[] = $spool;
             }
         }
-        $warnings = $skipped > 0 ? [$skipped . ' Bambu Studio spools were skipped because they have no readable color.'] : [];
+        $warnings = $skipped > 0 ? [$skipped === 1 ? '1 Bambu Studio spool was skipped because it has no readable color.' : $skipped . ' Bambu Studio spools were skipped because they have no readable color.'] : [];
 
         return new InventoryResult($spools, $warnings);
     }

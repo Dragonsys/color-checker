@@ -25,7 +25,7 @@ final class InventoryDetector
         if (array_is_list($data) && ($data === [] || self::looksLikeSpoolman($data))) {
             return SpoolmanSource::fromList($data);
         }
-        throw new InputException('This JSON file is neither a Bambu Studio spools.json nor a Spoolman export.');
+        throw new InputException('This JSON file is not a Bambu Studio spools.json or a Spoolman export.');
     }
 
     /**

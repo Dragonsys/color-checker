@@ -112,7 +112,7 @@ final class Matcher
         $others = array_slice(array_values(array_filter($candidates, static fn (Candidate $c): bool => $c !== $best)), 0, self::MAX_OTHERS);
         $grams = $this->grams($need, $tier, $allocation);
         if ($this->hasUnknownWeight($tier)) {
-            $notes[] = 'Some matching spools have no remaining weight recorded.';
+            $notes[] = 'Some of the matching spools have no weight recorded.';
         }
 
         return new MatchResult($need, $status, $best, $others, $grams, $notes);
@@ -143,7 +143,7 @@ final class Matcher
             return ['The inventory has no spools.'];
         }
 
-        return ['The nearest spool is delta E ' . number_format($nearest->deltaE, 1) . ' away; the limit for close is ' . number_format($this->closeMaxDeltaE, 1) . '.'];
+        return ['The nearest spool is delta E ' . number_format($nearest->deltaE, 1) . ' away, and close allows up to ' . number_format($this->closeMaxDeltaE, 1) . '.'];
     }
 
     /**

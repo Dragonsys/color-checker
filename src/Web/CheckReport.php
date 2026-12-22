@@ -42,7 +42,7 @@ final readonly class CheckReport
             $grams[] = $short . ' short on grams';
         }
         if ($unknown > 0) {
-            $grams[] = 'grams unknown for ' . $unknown;
+            $grams[] = $unknown . ' with unknown grams';
         }
         if ($grams === [] && $have + $close > 0) {
             $grams[] = 'grams are enough';

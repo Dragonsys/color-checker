@@ -22,7 +22,7 @@ class HttpClient
     {
         $curl = curl_init($url);
         if ($curl === false) {
-            throw new InputException('Cannot start the HTTP request.');
+            throw new InputException('Could not start the request to Spoolman.');
         }
         $body = '';
         curl_setopt_array($curl, [
