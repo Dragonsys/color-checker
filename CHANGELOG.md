@@ -2,6 +2,8 @@
 
 Every notable change to this project is recorded here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [Unreleased] - 0.3.2-dev
+
 ## [0.3.1] - 2026-12-22
 
 ### Changed
