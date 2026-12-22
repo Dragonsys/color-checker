@@ -2,7 +2,7 @@
 
 Every notable change to this project is recorded here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
-## [Unreleased] - 0.4.0-dev
+## [0.3.1] - 2026-12-22
 
 ### Changed
 - Tidied the wording of the README, CONTRIBUTING.md, the issue forms and the text on the page itself so it reads more plainly. On the page, the grams column now says "Unclear if it is enough" and "No spool to check", and the skipped-spool warnings read correctly for a single spool (#35).

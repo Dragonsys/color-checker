@@ -28,7 +28,7 @@ The drop zone takes one `.3mf` file and gives a short message for anything else.
 4. Copy `config/local.php.example` to `config/local.php` and edit it.
 5. The form uses a PHP session, so PHP's session save path must be writable.
 
-The page sends a strict Content-Security-Policy that allows only its own script (`public/assets/dropzone.js`) and styles, so a proxy or CDN that injects scripts will have them blocked. The form carries a CSRF token.
+The page sends a strict Content-Security-Policy that allows only its own script (`public/assets/dropzone.js`) and style sheet, plus the inline colors of the swatches, so a proxy or CDN that injects scripts will have them blocked. The form carries a CSRF token.
 
 ### Settings (`config/local.php`)
 
@@ -107,7 +107,7 @@ git ls-files -z '*.php' '*.php.example' | xargs -0 -n1 php -l
 
 Static analysis: `phpstan analyse` (level 6, see `phpstan.neon.dist`).
 
-GitHub Actions (`.github/workflows/check.yml`) runs the syntax check, PHPStan and the tests on PHP 8.4, 8.5 and 8.6 for every push to `main` and `dev` and every pull request. It also runs a [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Dragonsys_color-checker) scan, with its settings in `sonar-project.properties`. The scan needs the `SONAR_TOKEN` repository secret and is skipped with a notice without it.
+On every push to `main` and `dev` and every pull request, GitHub Actions (`.github/workflows/check.yml`) checks the PHP and JSON syntax and runs the tests on PHP 8.4, 8.5 and 8.6, and it runs PHPStan on 8.4. It also runs a [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Dragonsys_color-checker) scan, with its settings in `sonar-project.properties`. The scan needs the `SONAR_TOKEN` repository secret and is skipped with a notice without it.
 
 One test reads a real Bambu Studio or OrcaSlicer project. It runs only when `COLOR_CHECKER_SAMPLE_3MF` names such a file, for example:
 

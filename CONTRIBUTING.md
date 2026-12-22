@@ -16,7 +16,7 @@ Start with a title that says what goes wrong in a few words. "Unsliced 3MF with 
 
 Then tell me:
 
-1. **Your app version.** It is printed in the footer of the page ("Color Checker 0.3.0") and comes from `src/Version.php`. A version ending in `-dev` is a development copy.
+1. **Your app version.** It is printed in the footer of the page ("Color Checker 0.3.1") and comes from `src/Version.php`. A version ending in `-dev` is a development copy.
 2. **Your server.** The PHP version and web server (Apache, nginx, Synology Web Station, PHP's built-in server), and whether the `curl` extension is installed.
 3. **What you fed it.** For a 3MF, say whether it came from Bambu Studio or OrcaSlicer, which version, and whether the project was sliced (or a `.gcode.3mf`). For a pasted list, include the lines you pasted and the lines the app complained about.
 4. **Your inventory.** Spoolman (and its version), a Spoolman JSON export, or a Bambu Studio `spools.json`.
@@ -59,7 +59,7 @@ I'm happy to review code. Please open an issue first, or comment on an existing 
 - **Branch from `dev`**, not `main`. Name the branch `feature/`, `fix/`, `docs/` or `chore/` plus a short description. Pull requests go back into `dev`, and only releases go to `main`.
 - **One change per pull request.**
 - **Run the tests** with `php tests/run.php` and keep them passing. A new behavior or a fixed bug should come with a test.
-- **CI must be green.** That means the PHP syntax check on 8.4, 8.5 and 8.6, PHPStan at level 6, the tests and the SonarQube Cloud scan. The README's "Running the tests" section shows how to run each one locally.
+- **CI must be green.** That means the PHP and JSON syntax checks and the tests on 8.4, 8.5 and 8.6, PHPStan at level 6, and the SonarQube Cloud scan. The README's "Running the tests" section shows how to run each one locally.
 - **Link the issue** in the description with "Closes #n".
 - **Versions follow [Semantic Versioning 2.0.0](https://semver.org/).** Add a line to [CHANGELOG.md](CHANGELOG.md) under "Unreleased", with the issue number as the existing entries do. I set the version number when I merge.
 - **Stay within the project's limits:** no Composer packages, no framework, and only standard PHP extensions.
