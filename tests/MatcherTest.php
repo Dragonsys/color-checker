@@ -111,7 +111,7 @@ test('Matcher adds up every spool in the have group and falls back on the known 
     $mixed = [spool('a', ['#FE0000'], 'PLA', 200.0), spool('b', ['#FD0000'], 'PLA', null)];
     $result = matcher()->match([new Need(1, '#FF0000', 'PLA', null, 100.0)], $mixed)[0];
     checkSame(GramsStatus::Enough, $result->grams->status);
-    check(str_contains(implode(' ', $result->notes), 'no remaining weight'));
+    check(str_contains(implode(' ', $result->notes), 'have no weight recorded'));
 });
 
 test('Matcher lets two needs share one spool and uses partial spools first', function (): void {

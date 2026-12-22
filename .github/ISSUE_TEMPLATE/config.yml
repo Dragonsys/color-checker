@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: How to write a good issue
     url: https://github.com/Dragonsys/color-checker/blob/main/CONTRIBUTING.md
-    about: What to include in a bug report or a feature request.
+    about: What to put in a bug report or a feature request.
